@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Benzley RP</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      height: 100vh;
+      overflow: hidden;
+      background: black;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* Анимированный фон */
+    .bg {
+      position: fixed;
+      inset: 0;
+      background: url("https://images.wallpapersden.com/image/download/gta-5-del-perro-beach_bWZua2aUmZqaraWkpJRmbmdlrWZlbWU.jpg") center/cover no-repeat;
+      animation: zoom 20s ease-in-out infinite alternate;
+      filter: brightness(0.45) saturate(1.2);
+      z-index: -2;
+    }
+
+    @keyframes zoom {
+      from { transform: scale(1); }
+      to { transform: scale(1.15); }
+    }
+
+    /* Плавающие частицы */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at top, rgba(0,0,0,0.3), rgba(0,0,0,0.8));
+      z-index: -1;
+    }
+
+    .card {
+      background: rgba(15, 15, 15, 0.88);
+      backdrop-filter: blur(10px);
+      border-radius: 24px;
+      padding: 32px 26px;
+      width: 330px;
+      text-align: center;
+      box-shadow: 0 0 40px rgba(0,0,0,0.8);
+      animation: fadeUp 1.2s ease;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .avatar-wrap {
+      width: 120px;
+      height: 120px;
+      margin: auto;
+      border-radius: 50%;
+      padding: 4px;
+      background: linear-gradient(135deg, #5865F2, #00d4ff, #ff4d4d);
+      animation: glow 4s linear infinite;
+    }
+
+    @keyframes glow {
+      0% { filter: hue-rotate(0deg); }
+      100% { filter: hue-rotate(360deg); }
+    }
+
+    .avatar {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #111;
+    }
+
+    h1 {
+      margin: 14px 0 4px;
+      font-size: 26px;
+      letter-spacing: 0.5px;
+    }
+
+    .tagline {
+      font-size: 14px;
+      opacity: 0.7;
+      margin-bottom: 22px;
+    }
+
+    .link {
+      display: block;
+      text-decoration: none;
+      background: linear-gradient(135deg, #0f0f0f, #1a1a1a);
+      border-radius: 14px;
+      padding: 14px 10px;
+      margin: 12px 0;
+      color: white;
+      font-size: 16px;
+      transition: 0.25s;
+      border: 1px solid rgba(255,255,255,0.08);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .link::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, transparent, rgba(255,255,255,0.15), transparent);
+      transform: translateX(-100%);
+      transition: 0.5s;
+    }
+
+    .link:hover::after {
+      transform: translateX(100%);
+    }
+
+    .link:hover {
+      transform: scale(1.04);
+      background: linear-gradient(135deg, #5865F2, #00bfff);
+    }
+
+    .footer {
+      margin-top: 18px;
+      font-size: 12px;
+      opacity: 0.5;
+    }
+
+    .music-btn {
+      margin-top: 12px;
+      font-size: 13px;
+      opacity: 0.8;
+      cursor: pointer;
+    }
+
+    audio {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg"></div>
+  <div class="overlay"></div>
+
+  <div class="card">
+
+    <div class="avatar-wrap">
+      <img src="https://i.imgur.com/XR0Qj3P.png" class="avatar">
+    </div>
+
+    <h1>Benzley RP</h1>
+    <div class="tagline">Del Perro • GTA RolePlay</div>
+
+    <a class="link" href="https://discord.gg/JrXfvY9mp" target="_blank">💬 Discord</a>
+    <a class="link" href="#">🎮 Подать заявку</a>
+    <a class="link" href="#">🌐 Сайт проекта</a>
+    <a class="link" href="#">📜 Правила</a>
+
+    <div class="music-btn" onclick="toggleMusic()">🔊 Музыка: Вкл / Выкл</div>
+
+    <div class="footer">© 2026 Benzley RP</div>
+  </div>
+
+  <!-- Музыка GTA -->
+  <audio id="bgMusic" autoplay loop>
+    <source src="gta-4-loading-screen-theme.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const music = document.getElementById('bgMusic');
+    function toggleMusic() {
+      if (music.paused) music.play();
+      else music.pause();
+    }
+  </script>
+
+</body>
+</html>
